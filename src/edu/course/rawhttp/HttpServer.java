@@ -13,12 +13,14 @@ public final class HttpServer {
     }
 
     public void start() {
+        SessionStore sessionStore = new SessionStore();
+
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             System.out.println("Сервер принимает запросы: http://localhost:" + port);
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
-                new ConnectionHandler(clientSocket).handle();
+                new ConnectionHandler(clientSocket, sessionStore).handle();
             }
         } catch (IOException exception) {
             throw new IllegalStateException(
